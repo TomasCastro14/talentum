@@ -5,7 +5,7 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.UUID;
 
-public class JobPosting {
+public class JobPosting implements Identifiable {
     private UUID id;
     private UUID recruiterId;
     private String company;
@@ -20,7 +20,7 @@ public class JobPosting {
 
     public JobPosting(UUID id, UUID recruiterId, String company, String title, String description, String industry, String location, WorkMode workMode, Set<String> skills, LocalDate closingDate, boolean closed) {
         this.id = Objects.requireNonNull(id, "id is required");
-        this.recruiterId = recruiterId;
+        this.recruiterId = Objects.requireNonNull(recruiterId, "recuiter id is required");
 
         this.company = company;
         if (title == null || title.isBlank()) {
@@ -31,9 +31,9 @@ public class JobPosting {
         this.industry = industry;
         this.location = location;
         this.workMode = workMode;
-        this.skills = skills;
+        this.skills = Set.copyOf(skills);
 
-        this.closingDate = closingDate;
+        this.closingDate = Objects.requireNonNull(closingDate, "closing date is required");
         this.closed = closed;
     }
 
@@ -50,5 +50,50 @@ public class JobPosting {
 
     public void close(){
         closed = true;
+    }
+
+    @Override
+    public UUID getId() {
+        return null;
+    }
+
+    public UUID getRecruiterId() {
+        return recruiterId;
+    }
+
+    public String getCompany() {
+        return company;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public String getIndustry() {
+        return industry;
+    }
+
+    public String getLocation() {
+        return location;
+    }
+
+    public WorkMode getWorkMode() {
+        return workMode;
+    }
+
+    public Set<String> getSkills() {
+        return skills;
+    }
+
+    public LocalDate getClosingDate() {
+        return closingDate;
+    }
+
+    public boolean isClosed() {
+        return closed;
     }
 }
