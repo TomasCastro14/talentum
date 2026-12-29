@@ -18,9 +18,9 @@ public class JobApplication implements Identifiable {
         this.candidateId = Objects.requireNonNull(candidateId, "recruiterId is required");
         this.jobPostingId = Objects.requireNonNull(jobPostingId, "jobPostingId is required");
         this.score = score;
-        this.source = source;
-        this.status = status;
-        this.appliedAt = appliedAt;
+        this.source = Objects.requireNonNull(source, "source is required");
+        this.status = Objects.requireNonNull(status, "status is required");
+        this.appliedAt = Objects.requireNonNull(appliedAt, "appliedAt is required");
     }
 
     public static JobApplication create(UUID candidateId, UUID jobPostingId, int score, ApplicationSource source, Instant appliedAt){

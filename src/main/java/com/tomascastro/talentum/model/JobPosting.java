@@ -6,13 +6,13 @@ import java.util.Set;
 import java.util.UUID;
 
 public class JobPosting implements Identifiable {
-    private UUID id;
+    private final UUID id;
     private UUID recruiterId;
-    private String company;
+    private final String company;
     private String title;
     private String description;
     private String industry;
-    private String location;
+    private final String location;
     private WorkMode workMode;
     private Set<String> skills;
     private final LocalDate closingDate;
@@ -54,7 +54,7 @@ public class JobPosting implements Identifiable {
 
     @Override
     public UUID getId() {
-        return null;
+        return this.id;
     }
 
     public UUID getRecruiterId() {

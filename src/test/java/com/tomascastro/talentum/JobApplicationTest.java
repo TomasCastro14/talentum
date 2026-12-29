@@ -4,8 +4,7 @@ import com.tomascastro.talentum.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;
-import java.time.LocalDate;
-import java.util.Set;
+
 import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -24,7 +23,7 @@ public class JobApplicationTest {
     }
 
     @Test
-    public void InvalidApplicationStatusChange() {
+    public void invalidApplicationStatusChange() {
         JobApplication jobApp = this.newJobApplication();
         assertEquals(ApplicationStatus.SUBMITTED, jobApp.getStatus());
 
@@ -36,7 +35,7 @@ public class JobApplicationTest {
     }
 
     @Test
-    public void ValidApplicationStatusChange(){
+    public void validApplicationStatusChange(){
         JobApplication jobApp = this.newJobApplication();
         jobApp.changeStatus(ApplicationStatus.IN_REVIEW);
 
@@ -48,7 +47,7 @@ public class JobApplicationTest {
     }
 
     @Test
-    public void ClosedApplicationStatusChange(){
+    public void closedApplicationStatusChange(){
         JobApplication jobApp = this.newJobApplication();
         jobApp.changeStatus(ApplicationStatus.IN_REVIEW);
         jobApp.changeStatus(ApplicationStatus.ACCEPTED);
@@ -61,7 +60,7 @@ public class JobApplicationTest {
     }
 
     @Test
-    public void RejectedApplicationStatusChange(){
+    public void rejectedApplicationStatusChange(){
         JobApplication jobApp = this.newJobApplication();
         jobApp.changeStatus(ApplicationStatus.REJECTED);
 

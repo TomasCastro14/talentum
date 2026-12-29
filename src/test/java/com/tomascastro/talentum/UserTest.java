@@ -3,10 +3,7 @@ package com.tomascastro.talentum;
 import com.tomascastro.talentum.model.*;
 import org.junit.jupiter.api.Test;
 
-import java.time.Instant;
-import java.time.LocalDate;
 import java.util.Set;
-import java.util.UUID;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -16,7 +13,7 @@ public class UserTest {
         return User.create(
                 "John",
                 "Doe",
-                "johndoe@yahoo.com",
+                "johndoe@example.com",
                 Role.CANDIDATE
         );
     }
@@ -25,7 +22,7 @@ public class UserTest {
         return User.create(
                 "Jane ",
                 "Roe",
-                "janeroe@yahoo.com",
+                "janeroe@example.com",
                 Role.RECRUITER
         );
     }
@@ -40,7 +37,7 @@ public class UserTest {
     }
 
     @Test
-    public void UserIsActiveAndDoesntHaveCV() {
+    public void isActiveAndDoesntHaveCV() {
         User user = this.newUser();
 
         assertNull(user.getResume());
@@ -48,7 +45,7 @@ public class UserTest {
     }
 
     @Test
-    public void UserCanChangeCV() {
+    public void userCanChangeCV() {
         User user = this.newUser();
         Resume resume = this.newResume();
 
@@ -57,7 +54,7 @@ public class UserTest {
     }
 
     @Test
-    public void BloquedUserIsNotActive() {
+    public void bloquedUserIsNotActive() {
         User user = this.newUser();
 
         user.changeStatus(AccountStatus.BLOCKED);
@@ -66,7 +63,7 @@ public class UserTest {
     }
 
     @Test
-    public void RecruiterCantHaveCV() {
+    public void recruiterCantHaveCV() {
         User recruiter = this.newRecruiter();
         Resume resume = this.newResume();
 
@@ -78,7 +75,7 @@ public class UserTest {
     }
 
     @Test
-    public void UserMostHaveEmail() {
+    public void userMostHaveEmail() {
         assertThrows(IllegalArgumentException.class,
                 () -> User.create("Robert", "Roe", " ", Role.CANDIDATE)
         );

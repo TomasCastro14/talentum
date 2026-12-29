@@ -20,8 +20,8 @@ public class User implements Identifiable {
             throw new IllegalArgumentException("email is required");
         }
         this.email = email;
-        this.role = role;
-        this.status = status;
+        this.role = Objects.requireNonNull(role, "role is required");
+        this.status = Objects.requireNonNull(status, "status is required");
         this.resume = resume;
     }
 
@@ -43,7 +43,7 @@ public class User implements Identifiable {
     }
 
     public void changeStatus(AccountStatus status){
-        this.status = status;
+        this.status = Objects.requireNonNull(status, "status is required");;
     }
 
     @Override
