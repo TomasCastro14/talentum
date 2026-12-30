@@ -1,30 +1,22 @@
 package com.tomascastro.talentum.persistence.json;
 
-import com.tomascastro.talentum.model.Identifiable;
 import com.tomascastro.talentum.model.User;
+import com.tomascastro.talentum.repository.UserRepository;
+import tools.jackson.databind.ObjectMapper;
 
-import java.util.List;
+import java.nio.file.Path;
 import java.util.Optional;
 import java.util.UUID;
 
-public class JsonUserRepository extends JsonRepository {
-    @Override
-    public Identifiable save(Identifiable item) {
-        return null;
+public class JsonUserRepository extends JsonRepository<User> implements UserRepository {
+
+    public JsonUserRepository(Path file, ObjectMapper mapper) {
+        super(file, mapper, User[].class);
     }
 
+
     @Override
-    public Optional findById(UUID id) {
+    public Optional<User> findByEmail(String email) {
         return Optional.empty();
-    }
-
-    @Override
-    public List<User> findAll() {
-        return List.of();
-    }
-
-    @Override
-    public void deleteById(UUID id) {
-
     }
 }
