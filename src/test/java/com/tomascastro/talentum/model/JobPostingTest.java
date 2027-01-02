@@ -1,7 +1,5 @@
-package com.tomascastro.talentum;
+package com.tomascastro.talentum.model;
 
-import com.tomascastro.talentum.model.JobPosting;
-import com.tomascastro.talentum.model.WorkMode;
 import org.junit.jupiter.api.Test;
 
 import java.time.LocalDate;

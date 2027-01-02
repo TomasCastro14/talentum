@@ -7,6 +7,6 @@ import java.util.UUID;
 
 public interface JobApplicationRepository extends EntityRepository<JobApplication> {
     public List<JobApplication> findByCandidate(UUID candidateId);
-    public List<JobApplication> finByJobPosting(UUID jobPostingId);
+    public List<JobApplication> findByJobPosting(UUID jobPostingId);
     public boolean exists(UUID candidateId, UUID jobPostingId);
 }

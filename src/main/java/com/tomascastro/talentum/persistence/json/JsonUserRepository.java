@@ -14,9 +14,10 @@ public class JsonUserRepository extends JsonRepository<User> implements UserRepo
         super(file, mapper, User[].class);
     }
 
-
     @Override
     public Optional<User> findByEmail(String email) {
-        return Optional.empty();
+        return findAll().stream()
+                .filter(user -> user.getEmail().equalsIgnoreCase(email))
+                .findFirst();
     }
 }

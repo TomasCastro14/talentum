@@ -1,7 +1,5 @@
-package com.tomascastro.talentum;
+package com.tomascastro.talentum.matching;
 
-import com.tomascastro.talentum.matching.MatchingStrategy;
-import com.tomascastro.talentum.matching.WeightedMatching;
 import com.tomascastro.talentum.model.JobPosting;
 import com.tomascastro.talentum.model.Resume;
 import com.tomascastro.talentum.model.WorkMode;

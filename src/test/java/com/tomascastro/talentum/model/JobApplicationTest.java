@@ -1,6 +1,5 @@
-package com.tomascastro.talentum;
+package com.tomascastro.talentum.model;
 
-import com.tomascastro.talentum.model.*;
 import org.junit.jupiter.api.Test;
 
 import java.time.Instant;

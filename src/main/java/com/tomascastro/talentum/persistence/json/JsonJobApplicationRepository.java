@@ -16,16 +16,24 @@ public class JsonJobApplicationRepository extends JsonRepository<JobApplication>
 
     @Override
     public List<JobApplication> findByCandidate(UUID candidateId) {
-        return List.of();
+        return findAll().stream()
+                .filter(application -> application.getCandidateId().equals(candidateId))
+                .toList();
     }
 
     @Override
-    public List<JobApplication> finByJobPosting(UUID jobPostingId) {
-        return List.of();
+    public List<JobApplication> findByJobPosting(UUID jobPostingId) {
+        return findAll().stream()
+                .filter(application -> application.getJobPostingId().equals(jobPostingId))
+                .toList();
     }
 
     @Override
     public boolean exists(UUID candidateId, UUID jobPostingId) {
-        return false;
+        return findAll().stream()
+                .anyMatch(application ->
+                        application.getCandidateId().equals(candidateId) &&
+                                application.getJobPostingId().equals(jobPostingId)
+                );
     }
 }
